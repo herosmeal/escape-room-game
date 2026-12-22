@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — a one-room escape</title>
+<meta name="description" content="A complete escape-room game in one frame: a clockmaker's study, three locks (brass key, keypad, rotary dial), an inventory, and clues hidden in plain sight.">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 30%, #1c2b26 0%, #0b1210 62%, #060a09 100%);
+    display: grid; place-items: center;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+  }
+  #game {
+    display: block; touch-action: none;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,240,210,0.10);
+  }
+  /* Read aloud, never shown: the narration line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="The Clockmaker's Vault: a one-room escape game. Click things in the room to examine them, select inventory items to use them, and open the door's three locks — a brass key, a keypad code, and a rotary dial."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
